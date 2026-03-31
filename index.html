@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Anil Kuriakose | Portfolio</title>
+<style>
+  :root {
+    --bg: #0a0f1e;
+    --card: #111827;
+    --border: rgba(99,102,241,0.2);
+    --white: #ffffff;
+    --muted: #9ca3af;
+    --light: #e5e7eb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--light);
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 40px 20px;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(99,102,241,0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(13,148,136,0.10) 0%, transparent 50%);
+  }
+
+  .page { max-width: 860px; width: 100%; text-align: center; }
+
+  /* avatar */
+  .avatar {
+    width: 90px; height: 90px; border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1, #0d9488);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.2rem; font-weight: 900; color: white;
+    margin: 0 auto 20px;
+    box-shadow: 0 0 40px rgba(99,102,241,0.35);
+  }
+  h1 { font-size: 2.4rem; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 8px; }
+  h1 span { background: linear-gradient(90deg, #818cf8, #2dd4bf); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .subtitle { color: var(--muted); font-size: 1rem; margin-bottom: 12px; }
+  .contact-row {
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+  .chip {
+    font-size: 0.8rem; color: var(--muted);
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+    padding: 5px 14px; border-radius: 20px;
+  }
+
+  /* portfolio cards */
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 40px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px; padding: 36px 28px;
+    text-decoration: none; color: inherit;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    display: block; text-align: left;
+    position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    border-radius: 18px 18px 0 0;
+  }
+  .card.blue::before  { background: linear-gradient(90deg, #2563eb, #06b6d4); }
+  .card.purple::before{ background: linear-gradient(90deg, #7c3aed, #0d9488); }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+  .card.blue:hover   { border-color: rgba(37,99,235,0.5); }
+  .card.purple:hover { border-color: rgba(124,58,237,0.5); }
+
+  .card-icon { font-size: 2.6rem; margin-bottom: 16px; }
+  .card-label {
+    font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 700; margin-bottom: 8px;
+  }
+  .card.blue   .card-label { color: #60a5fa; }
+  .card.purple .card-label { color: #a78bfa; }
+  .card-title { font-size: 1.15rem; font-weight: 800; color: var(--white); margin-bottom: 12px; }
+  .card-desc { font-size: 0.86rem; color: var(--muted); line-height: 1.65; margin-bottom: 20px; }
+  .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+  .tag {
+    font-size: 0.73rem; font-weight: 600; padding: 3px 10px; border-radius: 10px;
+  }
+  .card.blue .tag   { background: rgba(37,99,235,0.12); color: #93c5fd; border: 1px solid rgba(37,99,235,0.22); }
+  .card.purple .tag { background: rgba(124,58,237,0.12); color: #c4b5fd; border: 1px solid rgba(124,58,237,0.22); }
+  .card-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.85rem; font-weight: 700; padding: 9px 20px; border-radius: 8px;
+    transition: filter 0.2s;
+  }
+  .card:hover .card-cta { filter: brightness(1.15); }
+  .card.blue   .card-cta { background: linear-gradient(135deg,#2563eb,#06b6d4); color: white; }
+  .card.purple .card-cta { background: linear-gradient(135deg,#7c3aed,#0d9488); color: white; }
+
+  footer { color: var(--muted); font-size: 0.78rem; margin-top: 8px; }
+  footer a { color: #818cf8; text-decoration: none; }
+
+  @media(max-width:600px){
+    .cards { grid-template-columns: 1fr; }
+    h1 { font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="avatar">AK</div>
+  <h1>Anil <span>Kuriakose</span></h1>
+  <p class="subtitle">Solution Architect &nbsp;·&nbsp; Technical Product Owner &nbsp;·&nbsp; SAFe® 6 Certified</p>
+  <div class="contact-row">
+    <span class="chip">✉ anilbcool051@gmail.com</span>
+    <span class="chip">📞 +91 9902070980</span>
+    <span class="chip">📍 Kannur, Kerala, India</span>
+    <span class="chip">11+ Years Experience</span>
+  </div>
+
+  <div class="cards">
+
+    <a class="card blue" href="Anil_Kuriakose_Portfolio.html">
+      <div class="card-icon">🏗️</div>
+      <div class="card-label">Portfolio v1</div>
+      <div class="card-title">Solution Architect &amp; Telecom BSS</div>
+      <div class="card-desc">Comprehensive view of 11+ years leading BSS solution design, data migrations, CRM, Billing, and Sales &amp; Distribution for global telecom operators.</div>
+      <div class="card-tags">
+        <span class="tag">Telecom BSS</span>
+        <span class="tag">Data Migration</span>
+        <span class="tag">CRM &amp; Billing</span>
+        <span class="tag">Agile</span>
+        <span class="tag">Oracle · MySQL</span>
+      </div>
+      <span class="card-cta">View Portfolio →</span>
+    </a>
+
+    <a class="card purple" href="Anil_Kuriakose_TPO_Portfolio.html">
+      <div class="card-icon">🚀</div>
+      <div class="card-label">Portfolio v2</div>
+      <div class="card-title">SAFe® 6 Technical Product Owner</div>
+      <div class="card-desc">Focused on SAFe® 6 certification, backlog ownership, PI Planning, NFR delivery, and cross-team dependency management across enterprise ARTs.</div>
+      <div class="card-tags">
+        <span class="tag">SAFe® 6 Certified</span>
+        <span class="tag">PI Planning</span>
+        <span class="tag">Backlog Ownership</span>
+        <span class="tag">NFRs</span>
+        <span class="tag">Tech Debt</span>
+      </div>
+      <span class="card-cta">View Portfolio →</span>
+    </a>
+
+  </div>
+
+  <footer>Hosted on GitHub Pages &nbsp;·&nbsp; Built with ❤ &nbsp;·&nbsp; <a href="mailto:anilbcool051@gmail.com">Get in touch</a></footer>
+</div>
+</body>
+</html>
